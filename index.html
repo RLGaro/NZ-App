@@ -1625,13 +1625,14 @@ rebuildEtapeList();
 
 function fitToScreen(){
   const app=document.getElementById('app');
-  const vw=window.innerWidth, vh=window.innerHeight;
   const isPWA=window.matchMedia('(display-mode:standalone)').matches||window.navigator.standalone;
   if(isPWA){
-    const scale=Math.min(vw/390,vh/844);
+    const vw=window.innerWidth, vh=window.innerHeight;
+    const scale=vw/390;
     app.style.transform=`scale(${scale})`;
-    app.style.left=((vw-390*scale)/2)+'px';
-    app.style.top=((vh-844*scale)/2)+'px';
+    app.style.left='0px';
+    app.style.top='0px';
+    app.style.height=Math.ceil(vh/scale)+'px';
   }
 }
 fitToScreen();
