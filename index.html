@@ -279,12 +279,12 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
   </div>
   <!-- RESA PANEL -->
   <div id="resa-panel" style="display:none;position:absolute;inset:0;z-index:110;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);" onclick="closeResaPanel()">
-    <div onclick="event.stopPropagation()" style="position:absolute;bottom:0;left:0;right:0;background:#111;border-radius:28px 28px 0 0;max-height:82%;display:flex;flex-direction:column;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px;flex-shrink:0;">
+    <div onclick="event.stopPropagation()" style="position:absolute;bottom:0;left:0;right:0;background:#111;border-radius:28px 28px 0 0;max-height:85%;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px;position:sticky;top:0;background:#111;z-index:1;border-radius:28px 28px 0 0;">
         <div style="font-family:'Aeonik',sans-serif;font-size:18px;font-weight:700;color:#fff;">Réservations</div>
         <div onclick="closeResaPanel()" style="font-family:'Aeonik',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:14px;">Fermer</div>
       </div>
-      <div id="resa-list" style="padding:0 16px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;"></div>
+      <div id="resa-list" style="padding:0 16px 48px;"></div>
     </div>
   </div>
   <div class="ac-cards">
