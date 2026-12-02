@@ -183,7 +183,7 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
 .et-text-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px 14px 0;}
 .et-type-emoji{font-size:15px;line-height:1;margin-bottom:3px;}
 .et-region{font-size:9px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
-.et-name{font-size:36px;font-weight:700;color:#fff;line-height:1;letter-spacing:-.3px;}
+.et-name{font-size:30px;font-weight:700;color:#fff;line-height:1.05;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .et-dates{font-size:11px;color:rgba(255,255,255,.5);margin-top:5px;}
 .et-current-badge{display:inline-block;background:#BFFE67;color:#000;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-radius:6px;padding:2px 7px;margin-bottom:5px;width:fit-content;}
 .et-right{position:absolute;top:0;right:0;bottom:0;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
@@ -206,12 +206,16 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
 /* ══ FILTRES étapes ══ */
 .et-filters{display:flex;gap:7px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}
 .et-filters::-webkit-scrollbar{display:none;}
-.et-filter-chip{display:flex;align-items:center;gap:4px;font-family:'Aeonik',sans-serif;font-size:11px;font-weight:700;padding:6px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.38);cursor:pointer;white-space:nowrap;transition:all .18s;flex-shrink:0;}
+.et-filter-chip{display:flex;align-items:center;gap:5px;font-family:'Aeonik',sans-serif;font-size:10px;font-weight:700;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);cursor:pointer;white-space:nowrap;transition:all .18s;flex-shrink:0;letter-spacing:.3px;text-transform:uppercase;}
 .et-filter-chip.factive-all{color:#fff;border-color:rgba(255,255,255,.4);}
-.et-filter-chip.factive-must{background:rgba(191,254,103,.12);border-color:rgba(191,254,103,.5);color:#BFFE67;}
-.et-filter-chip.factive-pepite{background:rgba(255,192,233,.12);border-color:rgba(255,192,233,.5);color:#FFC0E9;}
-.et-filter-chip.factive-work{background:rgba(100,160,255,.12);border-color:rgba(100,160,255,.5);color:#8BBFFF;}
-.et-filter-chip.factive-au{background:rgba(255,180,80,.12);border-color:rgba(255,180,80,.5);color:#FFB450;}
+.et-filter-chip#fc-must{color:rgba(191,254,103,.45);border-color:rgba(191,254,103,.15);}
+.et-filter-chip#fc-pepite{color:rgba(255,192,233,.45);border-color:rgba(255,192,233,.15);}
+.et-filter-chip#fc-work{color:rgba(139,191,255,.45);border-color:rgba(139,191,255,.15);}
+.et-filter-chip#fc-au{color:rgba(255,180,80,.45);border-color:rgba(255,180,80,.15);}
+.et-filter-chip.factive-must{background:rgba(191,254,103,.15);border-color:rgba(191,254,103,.35);color:#BFFE67;}
+.et-filter-chip.factive-pepite{background:rgba(255,192,233,.15);border-color:rgba(255,192,233,.35);color:#FFC0E9;}
+.et-filter-chip.factive-work{background:rgba(139,191,255,.15);border-color:rgba(139,191,255,.35);color:#8BBFFF;}
+.et-filter-chip.factive-au{background:rgba(255,180,80,.15);border-color:rgba(255,180,80,.35);color:#FFB450;}
 /* Badge type carte */
 .et-type-badge{position:absolute;top:11px;left:14px;font-size:13px;line-height:1;z-index:5;}
 .et-action-bar.show{display:flex;}
@@ -275,12 +279,12 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
   </div>
   <!-- RESA PANEL -->
   <div id="resa-panel" style="display:none;position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);" onclick="closeResaPanel()">
-    <div onclick="event.stopPropagation()" style="position:absolute;bottom:0;left:0;right:0;background:#111;border-radius:28px 28px 0 0;padding:0 0 40px;max-height:82%;overflow-y:auto;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px;">
+    <div onclick="event.stopPropagation()" style="position:absolute;bottom:0;left:0;right:0;background:#111;border-radius:28px 28px 0 0;max-height:82%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px;flex-shrink:0;">
         <div style="font-family:'Aeonik',sans-serif;font-size:18px;font-weight:700;color:#fff;">Réservations</div>
         <div onclick="closeResaPanel()" style="font-family:'Aeonik',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:14px;">Fermer</div>
       </div>
-      <div id="resa-list" style="padding:0 16px;"></div>
+      <div id="resa-list" style="padding:0 16px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;"></div>
     </div>
   </div>
   <div class="ac-cards">
@@ -550,14 +554,15 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
   <div class="et-scroll" id="et-scroll">
     <div class="et-header">
       <div class="et-title">Étapes</div>
-      <!-- Boutons à droite : mode normal -->
-      <div id="et-hdr-normal" style="display:flex;align-items:center;gap:8px;">
-        <div onclick="toggleFilters()" id="et-filter-btn" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:17px;border:1px solid rgba(255,255,255,.12);cursor:pointer;background:rgba(255,255,255,.06);">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round" id="et-filter-lines"/></svg>
+      <!-- Droite : mode normal -->
+      <div id="et-hdr-normal" style="display:flex;align-items:center;gap:14px;">
+        <div onclick="toggleFilters()" id="et-filter-btn" style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:.45;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" id="et-filter-lines"/></svg>
+          <span style="font-family:'Aeonik',sans-serif;font-size:9px;font-weight:700;color:#fff;letter-spacing:.4px;text-transform:uppercase;">Filtres</span>
         </div>
         <div onclick="swEtapeEdit(-1)" style="font-family:'Aeonik',sans-serif;font-size:12px;font-weight:700;color:#BFFE67;padding:7px 12px;border:1px solid rgba(191,254,103,.3);border-radius:20px;cursor:pointer;white-space:nowrap;">+ Ajouter</div>
       </div>
-      <!-- Boutons à droite : mode sélection -->
+      <!-- Droite : mode sélection -->
       <div id="et-hdr-select" style="display:none;align-items:center;gap:8px;">
         <div onclick="toggleEtapeSelect()" style="font-family:'Aeonik',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,.55);padding:7px 12px;border:1px solid rgba(255,255,255,.12);border-radius:20px;cursor:pointer;">Annuler</div>
         <div id="et-hdr-suppr" onclick="confirmDeleteEtapes()" style="display:none;font-family:'Aeonik',sans-serif;font-size:12px;font-weight:700;color:rgba(255,100,100,.9);padding:7px 12px;border:1px solid rgba(255,80,80,.25);border-radius:20px;cursor:pointer;">Supprimer</div>
@@ -566,10 +571,10 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
     <!-- Filtres -->
     <div class="et-filters" id="et-filters" style="display:none;">
       <div class="et-filter-chip factive-all" id="fc-all" onclick="setEtapeFilter(null)">Toutes</div>
-      <div class="et-filter-chip" id="fc-must" onclick="setEtapeFilter('must')">⭐ Incontournables</div>
-      <div class="et-filter-chip" id="fc-pepite" onclick="setEtapeFilter('pepite')">💎 Pépites</div>
-      <div class="et-filter-chip" id="fc-work" onclick="setEtapeFilter('work')">💼 Work</div>
-      <div class="et-filter-chip" id="fc-au" onclick="setEtapeFilter('au')">🦘 Australie</div>
+      <div class="et-filter-chip" id="fc-must" onclick="setEtapeFilter('must')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l7.1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Incontournables</div>
+      <div class="et-filter-chip" id="fc-pepite" onclick="setEtapeFilter('pepite')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M12 3l5 5-5 13L7 8l5-5z M7 8h10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Pépites</div>
+      <div class="et-filter-chip" id="fc-work" onclick="setEtapeFilter('work')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M2 8h20v13H2z M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Work</div>
+      <div class="et-filter-chip" id="fc-au" onclick="setEtapeFilter('au')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M12 2C8.7 2 6 4.7 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.3-2.7-6-6-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Australie</div>
     </div>
     <div id="et-list"></div>
     <div style="height:30px;"></div>
@@ -1093,10 +1098,28 @@ function rebuildEtapeList(){
     card.draggable=!etapeSelectMode && !etapeFilter; // pas de drag en mode filtre
     card.dataset.idx=i;
     const fallback=ET_FALLBACKS[i%ET_FALLBACKS.length];
+    const TYPE_SVG={
+      must:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l7.1-1z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+      pepite:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3l5 5-5 13L7 8l5-5z M7 8h10" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+      work:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="2" y="8" width="20" height="13" rx="2" stroke="#fff" stroke-width="1.5"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#fff" stroke-width="1.5"/></svg>`,
+      au:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.5"/><path d="M8 12l2.5 3L16 9" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    };
     const typeEmoji = TYPE_EMOJI[e.type]||'';
+    const TYPE_PILL={
+      must:{bg:'rgba(191,254,103,.15)',bd:'rgba(191,254,103,.28)',tx:'#BFFE67',lb:'Incontournable',path:'M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l7.1-1z'},
+      pepite:{bg:'rgba(255,192,233,.15)',bd:'rgba(255,192,233,.28)',tx:'#FFC0E9',lb:'Pépite',path:'M12 3l5 5-5 13L7 8l5-5z M7 8h10'},
+      work:{bg:'rgba(139,191,255,.15)',bd:'rgba(139,191,255,.28)',tx:'#8BBFFF',lb:'Work',path:'M2 8h20v13H2z M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'},
+      au:{bg:'rgba(255,180,80,.15)',bd:'rgba(255,180,80,.28)',tx:'#FFB450',lb:'Australie',path:'M12 2C8.7 2 6 4.7 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.3-2.7-6-6-6z'}
+    };
+    const pp = e.type ? TYPE_PILL[e.type] : null;
+    const catBadge = pp ? `<div style="position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;background:${pp.bg};border:1px solid ${pp.bd};backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
+      <svg viewBox="0 0 24 24" width="10" height="10" fill="none" style="flex-shrink:0;"><path d="${pp.path}" stroke="${pp.tx}" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span style="font-family:'Aeonik',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:${pp.tx};">${pp.lb}</span>
+    </div>` : '';
     card.innerHTML=`
       <div class="et-photo" style="position:absolute;inset:0;background-color:${fallback};${e.photo?`background-image:url('${e.photo}');background-size:cover;background-position:center;`:''}"></div>
       <div class="et-dark"></div>${isCurrent?'<div class="et-green"></div>':''}
+      ${catBadge}
       <div class="et-content">
         <div class="et-drag-col">
           <div class="et-drag-handle${etapeSelectMode||etapeFilter?' et-drag-hidden':''}" id="dh-${i}">≡</div>
@@ -1105,7 +1128,6 @@ function rebuildEtapeList(){
         <div class="et-text-col">
           ${isCurrent?`<div class="et-current-badge">En cours</div>`:''}
           <div class="et-region">${e.region||''}</div>
-          ${typeEmoji?`<div class="et-type-emoji">${typeEmoji}</div>`:''}
           <div class="et-name">${e.nom}</div>
           <div class="et-dates">${etapeDatesStr(e)}</div>
         </div>
@@ -1570,13 +1592,14 @@ function toggleFilters(){
   const lines = document.getElementById('et-filter-lines');
   if(filtersVisible){
     row.style.display='flex';
-    btn.classList.add('et-filter-btn-active');
+    btn.style.opacity='1';
     if(lines) lines.setAttribute('stroke','#BFFE67');
+    btn.querySelector('span').style.color='#BFFE67';
   } else {
     row.style.display='none';
-    btn.classList.remove('et-filter-btn-active');
-    if(lines) lines.setAttribute('stroke','rgba(255,255,255,.45)');
-    // Reset filter if any was active
+    btn.style.opacity='.45';
+    if(lines) lines.setAttribute('stroke','#fff');
+    btn.querySelector('span').style.color='#fff';
     if(etapeFilter){ setEtapeFilter(null); }
   }
 }
