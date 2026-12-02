@@ -200,8 +200,16 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
 /* ══ CARTE — filtres overlay + zoom ══ */
 .carte-filter-bar{position:absolute;top:52px;left:0;right:0;z-index:15;display:flex;gap:6px;padding:0 14px;overflow-x:auto;scrollbar-width:none;}
 .carte-filter-bar::-webkit-scrollbar{display:none;}
-.cfc{font-family:'Aeonik',sans-serif;font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(255,255,255,.55);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s;}
-.cfc.cfactive{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);color:#fff;}
+.cfc{font-family:'Aeonik',sans-serif;font-size:10px;font-weight:700;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(255,255,255,.35);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .18s;display:flex;align-items:center;gap:5px;letter-spacing:.3px;text-transform:uppercase;}
+.cfc.cfactive{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff;}
+.cfc#cfc-must{color:rgba(191,254,103,.45);border-color:rgba(191,254,103,.15);}
+.cfc#cfc-pepite{color:rgba(255,192,233,.45);border-color:rgba(255,192,233,.15);}
+.cfc#cfc-work{color:rgba(139,191,255,.45);border-color:rgba(139,191,255,.15);}
+.cfc#cfc-au{color:rgba(255,180,80,.45);border-color:rgba(255,180,80,.15);}
+.cfc#cfc-must.cfactive{background:rgba(191,254,103,.15);border-color:rgba(191,254,103,.35);color:#BFFE67;}
+.cfc#cfc-pepite.cfactive{background:rgba(255,192,233,.15);border-color:rgba(255,192,233,.35);color:#FFC0E9;}
+.cfc#cfc-work.cfactive{background:rgba(139,191,255,.15);border-color:rgba(139,191,255,.35);color:#8BBFFF;}
+.cfc#cfc-au.cfactive{background:rgba(255,180,80,.15);border-color:rgba(255,180,80,.35);color:#FFB450;}
 .carte-zoom{position:absolute;right:14px;bottom:232px;z-index:15;display:flex;flex-direction:column;gap:4px;}
 .czb{width:36px;height:36px;border-radius:11px;background:rgba(0,0,0,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:22px;font-weight:200;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;}
 /* ══ FILTRES étapes ══ */
@@ -600,10 +608,10 @@ body{min-height:100vh;background:#111;display:flex;justify-content:center;align-
   <!-- Filtres overlay -->
   <div class="carte-filter-bar">
     <div class="cfc cfactive" id="cfc-all" onclick="setCarteFilter(null)">Toutes</div>
-    <div class="cfc" id="cfc-must" onclick="setCarteFilter('must')">⭐ Incontournables</div>
-    <div class="cfc" id="cfc-pepite" onclick="setCarteFilter('pepite')">💎 Pépites</div>
-    <div class="cfc" id="cfc-work" onclick="setCarteFilter('work')">💼 Work</div>
-    <div class="cfc" id="cfc-au" onclick="setCarteFilter('au')">🦘 Australie</div>
+    <div class="cfc" id="cfc-must" onclick="setCarteFilter('must')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M12 2l2.9 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8l-6.2 3.2L7 14.2 2 9.3l7.1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Incontournables</div>
+    <div class="cfc" id="cfc-pepite" onclick="setCarteFilter('pepite')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M12 3l5 5-5 13L7 8l5-5z M7 8h10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Pépites</div>
+    <div class="cfc" id="cfc-work" onclick="setCarteFilter('work')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M2 8h20v13H2z M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Work</div>
+    <div class="cfc" id="cfc-au" onclick="setCarteFilter('au')"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" style="flex-shrink:0;"><path d="M12 2C8.7 2 6 4.7 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.3-2.7-6-6-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Australie</div>
   </div>
   <!-- Zoom +/− -->
   <div class="carte-zoom">
