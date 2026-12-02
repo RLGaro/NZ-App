@@ -1,4 +1,4 @@
-const CACHE = 'nz-pvt-v1';
+const CACHE = 'nz-pvt-v3';
 const ASSETS = ['/NZ-App/', '/NZ-App/index.html'];
 
 self.addEventListener('install', e => {
